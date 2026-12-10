@@ -41,7 +41,7 @@ export function Layout({ children }: { children: ReactNode }) {
     <main>{children}</main>
     <footer className="site-footer uni-footer">
       <div className="shell uni-footer-grid">
-        <div><Brand/><p>Campus Lost &amp; Found Repository. Built to help university communities report, review and safely reunite property.</p><span className="uni-footer-pill">● SPRINT 2 CLAIM WORKFLOW</span></div>
+        <div><Brand/><p>Campus Lost &amp; Found Repository. Built to help university communities report, review and safely reunite property.</p></div>
         <div><h4>Navigation</h4><Link to="/">Home</Link><Link to={user ? '/reports/new' : '/login'}>Submit a Report</Link><Link to={user ? '/reports' : '/login'}>My Reports</Link>{user?.role === 'USER' && <Link to="/claims">My Claims</Link>}</div>
         <div><h4>Campus Security</h4><p>Reports are moderated before publication. Ownership claims are reviewed against private identifying details by authorized officers.</p>{user?.role === 'ADMIN' && <Link to="/admin/claims">Open claims queue</Link>}</div>
         <div><h4>Project Information</h4><p>University software engineering project</p><p>React · Express · PostgreSQL</p><p>Collection details are released only to the approved claimant.</p></div>
