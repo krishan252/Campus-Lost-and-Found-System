@@ -24,7 +24,7 @@ claimsRouter.post('/', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standard
 
       // Prevent normal repeat submissions; CLFR-64 adds database-level race protection.
       const alreadyPending = await tx.claim.findFirst({
-        where: { reportId, claimantId, status: 'PENDING' },
+        where: { reportId, claimantId, status: { in: ['PENDING', 'VERIFIED'] } },
         select: { id: true }
       });
       assertNoPendingClaim(Boolean(alreadyPending));
