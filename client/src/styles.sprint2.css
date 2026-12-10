@@ -1,0 +1,52 @@
+/* Sprint 2 claim pages. Existing application tokens and base component styles are reused. */
+.claims-page,
+.claims-admin-page { padding-bottom: 72px; }
+.claims-list { display: grid; gap: 18px; }
+.claim-card { padding: 22px; }
+.claim-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid #eee4e1; }
+.claim-card-heading .eyebrow { display: block; margin-bottom: 5px; }
+.claim-card-heading code { display: block; font-size: 11px; overflow-wrap: anywhere; color: #796671; }
+.claim-item-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 17px; }
+.claim-item-heading h2 { margin: 0; font-size: 19px; }
+.claim-item-description { color: #796e72; line-height: 1.6; font-size: 13px; }
+.claim-meta-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 15px 0; color: #85777d; font-size: 11px; }
+.claim-meta-row span { display: inline-flex; gap: 6px; align-items: center; }
+.claim-collection-panel { margin-top: 15px; padding: 17px; border: 1px solid #c8ddce; border-radius: 12px; background: #f1f8f3; color: #3e644d; }
+.claim-collection-title { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+.claim-collection-panel p { font-size: 13px; line-height: 1.5; }
+.claim-collection-panel .muted { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+.claim-note { margin-top: 12px; color: #786b70; font-size: 12px; }
+.claims-admin-grid { display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 1.55fr); gap: 20px; align-items: start; }
+.claims-queue-panel { padding: 18px; min-width: 0; }
+.claims-queue-panel .panel-heading { margin-bottom: 12px; }
+.claims-queue-panel .admin-list-row { width: 100%; text-align: left; }
+.claims-review-panel { min-width: 0; padding: 22px; }
+.claim-review-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.claim-review-heading h2 { margin: 7px 0 0; font-size: 20px; }
+.claim-review-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.claim-evidence-block { padding: 15px; border: 1px solid #eadfdd; border-radius: 11px; margin: 14px 0; background: #fff; }
+.claim-evidence-block h3 { font-size: 13px; margin: 0 0 9px; }
+.claim-evidence-block p { white-space: pre-wrap; overflow-wrap: anywhere; color: #66595f; font-size: 13px; line-height: 1.6; margin: 0; }
+.claim-private-attributes { background: #fbf5ef; border-color: #ead8c7; }
+.claim-action-label { display: block; margin: 16px 0; font-size: 13px; font-weight: 700; }
+.claim-action-label > span { color: #a45a5a; }
+.claim-action-label textarea { width: 100%; display: block; margin-top: 8px; }
+.claim-action-label small { display: block; color: #8d7f83; font-weight: 400; margin-top: 5px; }
+.claim-admin-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.claim-admin-warning { margin-top: 16px; color: #8c777d; font-size: 11px; line-height: 1.5; }
+.status-verified { color: #375f83; background: #e9f2fa; }
+.status-pending { color: #8a6a32; background: #fbf1db; }
+.status-rejected { color: #945454; background: #fae9e7; }
+.status-closed { color: #66727b; background: #edf0f2; }
+
+@media (max-width: 850px) {
+  .claims-admin-grid { grid-template-columns: 1fr; }
+  .claims-review-panel { min-height: 280px; }
+}
+@media (max-width: 560px) {
+  .claim-card { padding: 16px; }
+  .claim-review-meta { grid-template-columns: 1fr; }
+  .claim-admin-actions { flex-direction: column; }
+  .claim-admin-actions .button { width: 100%; justify-content: center; }
+  .claim-meta-row { flex-direction: column; gap: 8px; }
+}
