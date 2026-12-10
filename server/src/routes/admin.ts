@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
+import { ClaimStatus } from '@prisma/client';
 import { prisma } from '../lib/db.js';
 import { ApiError } from '../lib/errors.js';
 import { requireAuth, requireAdmin } from '../middleware/guards.js';
@@ -211,7 +212,7 @@ adminRouter.post('/claims/:id/approve', async (req, res, next) => {
 
       const approvedClaim = await tx.claim.updateMany({
         where: { id: claim.id, status: 'VERIFIED' },
-        data: { status: 'APPROVED', approvedAt: new Date(), rejectionReason: null }
+        data: { status: 'APPROVED' as ClaimStatus, approvedAt: new Date(), rejectionReason: null }
       });
       if (!approvedClaim.count) throw new ApiError(409, 'Claim status changed. Refresh and try again.');
 

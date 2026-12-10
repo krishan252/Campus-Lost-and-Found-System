@@ -43,7 +43,7 @@ export function MyClaimsPage() {
 
   return <section className="shell content-page claims-page">
     <div className="heading-row">
-      <PageHeading eyebrow="SPRINT 2 · CLFR-65" title="My Claims" subtitle={`Track ownership claims submitted from your ${user?.role === 'USER' ? 'student or staff' : 'account'} account.`} />
+      <PageHeading eyebrow="Claim your items" title="My Claims" subtitle={`Track ownership claims submitted from your ${user?.role === 'USER' ? 'student or staff' : 'account'} account.`} />
       <button className="button button-ghost" onClick={() => void load()} disabled={loading}><RefreshCcw size={17}/> Refresh</button>
     </div>
     {error && <Banner tone="error">{error}</Banner>}
