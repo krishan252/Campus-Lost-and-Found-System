@@ -1,12 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, LockKeyhole, ShieldCheck } from 'lucide-react';
-import { request } from '../api';
+import { request, type ClaimStatus } from '../api';
 import { Banner, PageHeading } from '../components/Layout';
 import { useAuth } from '../context/AuthContext';
 
 type ClaimableItem = { id: string; title: string; reportType: 'LOST' | 'FOUND'; status: 'APPROVED'; category: { name: string }; location: { name: string } };
-type ClaimReceipt = { id: string; reportId: string; status: 'PENDING'; createdAt: string };
+type ClaimReceipt = { id: string; reportId: string; status: ClaimStatus; createdAt: string };
 
 export function ClaimFormPage() {
   const { id } = useParams();
@@ -51,9 +51,9 @@ export function ClaimFormPage() {
     {loading ? <p role="status">Loading item...</p> : error && !item ? <Banner tone="error">{error}</Banner> : !item ? <Banner tone="error">This item is unavailable.</Banner> : receipt ? <div className="panel claim-form-card" role="status">
       <div className="claim-success-icon"><CheckCircle2 size={28}/></div>
       <h2>Claim submitted successfully</h2>
-      <p>Your claim for <strong>{item.title}</strong> has been saved with <strong>Pending</strong> status. Submission is not proof of ownership. An authorized officer will review it in a later workflow.</p>
+      <p>Your claim for <strong>{item.title}</strong> has been saved with <strong>Pending</strong> status. The claim will remain private while campus staff review your evidence.</p>
       <p className="muted">Claim reference: <code>{receipt.id}</code></p>
-      <Link className="button" to={`/items/${item.id}`}>Back to item</Link>
+      <Link className="button" to="/claims">View My Claims</Link>
     </div> : item.reportType !== 'FOUND' ? <Banner tone="info">Ownership claims are currently available only for approved found-item reports.</Banner>
     : user?.role !== 'USER' ? <Banner tone="error">This account cannot submit an ownership claim.</Banner>
     : <div className="claim-form-grid">
@@ -71,7 +71,7 @@ export function ClaimFormPage() {
         <div className="claim-privacy-note"><LockKeyhole size={18}/><span>Your response is saved privately and is not displayed to other users.</span></div>
         <button className="button button-block" type="submit" disabled={submitting || evidence.trim().length < 20 || evidence.trim().length > 1000}>{submitting ? 'Submitting claim…' : 'Submit claim for review'}</button>
       </form>
-      <aside className="panel claim-help-panel"><ShieldCheck size={28}/><h3>What happens next?</h3><p>1. Your claim is saved as pending.</p><p>2. An authorized officer will review identifying details in a future sprint workflow.</p><p>3. Contact and collection details stay protected until verification and authorized handover.</p><p className="muted">Do not submit evidence about someone else's property.</p></aside>
+      <aside className="panel claim-help-panel"><ShieldCheck size={28}/><h3>What happens next?</h3><p>1. Your claim is saved as pending.</p><p>2. An authorized officer compares your evidence with private item details.</p><p>3. After verification and final approval, collection details become available in My Claims.</p><p className="muted">Do not submit evidence about someone else's property.</p></aside>
     </div>}
   </section>;
 }

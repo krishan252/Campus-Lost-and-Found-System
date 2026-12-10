@@ -1,17 +1,32 @@
 import { z } from 'zod';
 import { ApiError } from '../lib/errors.js';
 
-// All claim evidence is private. Do not accept names, contacts or protected
-// report attributes from a public report response.
+// Claim evidence is private and must never be copied into public report data.
 export const createClaimSchema = z.object({
   reportId: z.string().uuid(),
-  ownershipEvidence: z.string().trim().min(20, 'Provide at least 20 characters of identifying evidence.').max(1000)
+  ownershipEvidence: z.string().trim()
+    .min(20, 'Provide at least 20 characters of identifying evidence.')
+    .max(1000, 'Ownership evidence cannot exceed 1000 characters.')
 }).strict();
 
-export type ClaimableReport = { reportType: string; status: string; reporterId: string };
+export const verifyClaimSchema = z.object({
+  verificationNote: z.string().trim()
+    .min(10, 'Explain what you checked before verifying this claim.')
+    .max(1000)
+}).strict();
+
+export const rejectClaimSchema = z.object({
+  reason: z.string().trim().min(5, 'Provide a rejection reason.').max(500)
+}).strict();
+
+export type ClaimableReport = {
+  reportType: string;
+  status: string;
+  reporterId: string;
+};
 
 export function assertClaimable(report: ClaimableReport | null, claimantId: string) {
-  // Conceal unapproved reports and avoid distinguishing their existence.
+  // Conceal unapproved / unavailable reports and only permit found items.
   if (!report || report.status !== 'APPROVED' || report.reportType !== 'FOUND') {
     throw new ApiError(404, 'Approved found report not available for claiming.');
   }
@@ -20,6 +35,26 @@ export function assertClaimable(report: ClaimableReport | null, claimantId: stri
   }
 }
 
-export function assertNoPendingClaim(alreadyPending: boolean) {
-  if (alreadyPending) throw new ApiError(409, 'You already have a pending claim for this item.');
+export function assertNoActiveClaim(alreadyActive: boolean) {
+  if (alreadyActive) {
+    throw new ApiError(409, 'You already have an active claim for this item.');
+  }
+}
+
+export function assertClaimCanBeVerified(status: string) {
+  if (status !== 'PENDING') {
+    throw new ApiError(409, 'Only pending claims can be verified.');
+  }
+}
+
+export function assertClaimCanBeApproved(status: string) {
+  if (status !== 'VERIFIED') {
+    throw new ApiError(409, 'Only verified claims can be approved.');
+  }
+}
+
+export function assertClaimCanBeRejected(status: string) {
+  if (!['PENDING', 'VERIFIED'].includes(status)) {
+    throw new ApiError(409, 'Only pending or verified claims can be rejected.');
+  }
 }
