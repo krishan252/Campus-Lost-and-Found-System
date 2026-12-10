@@ -57,7 +57,7 @@ claimsRouter.get('/:id/collection-details', async (req, res, next) => {
     if (req.user!.role !== 'USER') throw new ApiError(404, 'Collection details not available.');
 
     const claim = await prisma.claim.findFirst({
-      where: { id: req.params.id, claimantId: req.user!.id, status: 'APPROVED' },
+      where: { id: req.params.id, claimantId: req.user!.id, status: 'ACCEPTED' as never },
       select: {
         id: true,
         status: true,
